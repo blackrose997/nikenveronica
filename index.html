@@ -4,138 +4,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Niken Veronica | Black Rose Portfolio</title>
+
+<title>Niken Veronica | BLACK ROSE</title>
 
 <style>
-* {box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
 body {
-  background:#080808;
-  color:#f5f0ed;
-  font-family:Georgia,serif;
-  line-height:1.7;
+    background: #090909;
+    color: #f5f0ed;
+    font-family: Georgia, serif;
+    line-height: 1.7;
 }
+
+:root {
+    --gold: #C99A85;
+    --light-gold: #E0C0B0;
+}
+
+/* NAVIGATION */
 
 nav {
-  position:sticky;
-  top:0;
-  background:#080808ee;
-  padding:20px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:10;
-  border-bottom:1px solid #443333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #101010;
+    border-bottom: 1px solid #382b27;
 }
 
-.logo {color:#d6b5b5;font-size:23px;letter-spacing:3px}
+.logo {
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
 
 nav a {
-  color:#eee;
-  text-decoration:none;
-  margin-left:17px;
-  font-size:13px;
+    color: var(--light-gold);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 13px;
 }
+
+/* HOME */
 
 .hero {
-  min-height:650px;
-  padding:90px 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:40px;
-  background:
-  linear-gradient(90deg,#050505f2,#050505bb,#05050588),
-  url("Black Rose - Rosas Negras.jpg") center/cover;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 75px 10%;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.68),
+        rgba(0,0,0,0.78)
+    ),
+    url('Black Rose - Rosas Negras.jpg')
+    center/cover no-repeat;
 }
 
-.intro {max-width:620px}
+.hero-text {
+    max-width: 720px;
+}
 
 .eyebrow {
-  color:#c7a0a0;
-  letter-spacing:4px;
-  font-size:13px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
 }
 
-h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.15;
-  margin:20px 0;
+/* NAME - SMALLER */
+
+.hero h1 {
+    color: var(--light-gold);
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 22px;
 }
 
-h2 {color:#d3aaaa;font-size:28px}
+/* MAIN PROFESSION - BIGGER */
 
-.intro p {margin:18px 0;color:#ddd}
+.hero h2 {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hero h3 {
+    color: var(--light-gold);
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e0d8d3;
+    font-size: 15px;
+    margin-top: 18px;
+    max-width: 650px;
+}
 
 .profile {
-  width:260px;
-  height:260px;
-  object-fit:cover;
-  border-radius:50%;
-  border:3px solid #b89595;
-  box-shadow:0 0 35px #9c777755;
+    width: 270px;
+    height: 340px;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
 }
 
 .btn {
-  display:inline-block;
-  padding:12px 25px;
-  border:1px solid #c7a0a0;
-  color:#fff;
-  text-decoration:none;
-  margin:10px 8px 0 0;
-  transition:.3s;
+    display: inline-block;
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
-.btn:hover {background:#b18b8b;color:#080808}
+.btn:hover {
+    background: var(--gold);
+    color: #090909;
+}
 
-section {padding:80px 9%;max-width:1150px;margin:auto}
+/* SECTIONS */
+
+section {
+    padding: 70px 10%;
+}
 
 .heading {
-  font-size:34px;
-  color:#d7b4b4;
-  margin-bottom:25px;
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: normal;
+    border-bottom: 1px solid #44332e;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
 }
 
-.card {
-  background:#171414;
-  border:1px solid #453535;
-  padding:25px;
-  margin:18px 0;
-  border-radius:8px;
+.content {
+    color: #ccc;
+    max-width: 850px;
 }
 
-.card h3 {color:#dfbbbb;margin-bottom:8px}
+/* CARDS */
 
-.skills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-.skills span {
-  border:1px solid #967777;
-  padding:9px 17px;
-  border-radius:25px;
-  color:#eadada;
+.item {
+    background: #151515;
+    border: 1px solid #382b27;
+    padding: 25px;
 }
+
+.item h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.item p, .item li {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.item ul {
+    padding-left: 20px;
+}
+
+/* FOOTER */
 
 footer {
-  text-align:center;
-  padding:35px;
-  border-top:1px solid #453535;
-  color:#bdaaaa;
+    text-align: center;
+    padding: 30px;
+    color: var(--light-gold);
+    border-top: 1px solid #382b27;
+    font-size: 13px;
 }
 
-a {transition:.3s}
-@media(max-width:700px) {
-  nav {flex-wrap:wrap;gap:12px}
-  nav a {margin:0 8px 0 0}
-  .hero {flex-direction:column;text-align:center;padding:65px 7%}
-  .profile {
-  width:190px;
-  height:190px;
-  object-fit:cover;
-  object-position:center 80%;
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .profile {
+        width: 220px;
+        height: 270px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    section {
+        padding: 50px 7%;
+    }
 }
 </style>
 </head>
@@ -143,103 +253,167 @@ a {transition:.3s}
 <body>
 
 <nav>
-  <div class="logo">BLACK ROSE</div>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
+    <div class="logo">BLACK ROSE</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
 
 <header class="hero" id="home">
-  <div class="intro">
-    <div class="eyebrow">PROFESSIONAL PORTFOLIO</div>
-   <h1>Niken Veronica 🇮🇩</h1>
 
-<h2>AI TRAINER</h2>
+    <div class="hero-text">
 
-<p>Voice Over Artist</p>
+        <div class="eyebrow">
+            PROFESSIONAL PORTFOLIO
+        </div>
 
-<p>Data Annotator | Egocentric Video Data Contributor</p>
+        <h1>Niken Veronica</h1>
 
-<p>
-Multilingual voice talent in Indonesian, Javanese,
-and English. Passionate about AI technology,
-voice recording, and digital projects.
-</p>
-       <a href="#contact" class="btn">CONTACT ME</a>
-    <a href="#experience" class="btn">EXPLORE MY WORK</a>
-  </div>
+        <h2>AI TRAINER</h2>
 
-  <img src="Chic Urban Portrait in Sunglasses.jpg" class="profile">
-  alt="Niken Veronica">
+        <h3>Voice Over Artist</h3>
+
+        <h3>
+        Data Annotator | Egocentric Video Data Contributor
+        </h3>
+
+        <p>
+        Multilingual voice talent in Indonesian,
+        Javanese, and English. Passionate about AI
+        technology, voice recording, and digital projects.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn">CONTACT ME</a>
+            <a href="#experience" class="btn">EXPLORE MY WORK</a>
+        </div>
+
+    </div>
+
+    <img
+        src="Chic Urban Portrait in Sunglasses.jpg"
+        alt="Niken Veronica"
+        class="profile"
+    >
+
 </header>
 
 <section id="about">
-  <h2 class="heading">About Me</h2>
-  <p>
-    I am a multilingual Voice Over Artist and AI Data
-    Contributor with experience in voice recording,
-    script reading, and egocentric video data collection.
-    I speak Indonesian, Javanese, and English.
-    I also have a background in Agribusiness
-    and professional administrative and banking operations.
-  </p>
+
+    <h2 class="heading">About Me</h2>
+
+    <div class="content">
+        I am a multilingual Voice Over Artist
+        and AI Data Contributor with experience
+        in voice recording, script reading,
+        and egocentric video data collection.
+
+        <br><br>
+
+        I speak Indonesian, Javanese, and English.
+
+        <br><br>
+
+        I also have an academic background in
+        Agribusiness and professional experience
+        in banking operations and administration.
+    </div>
+
 </section>
 
 <section id="experience">
-  <h2 class="heading">Professional Experience</h2>
 
-  <div class="card">
-    <h3>Multilingual Voice Over Artist</h3>
-    <p>Voice recording, script reading, emotional delivery,
-    and professional dialogue in Indonesian, Javanese,
-    and English.</p>
-    <p>Platforms: MarkVoice, Chemin Kaya, iRudder.</p>
-  </div>
+    <h2 class="heading">Professional Experience</h2>
 
-  <div class="card">
-    <h3>AI Data Collection Contributor</h3>
-    <p>Egocentric household video recording for AI
-    training and computer vision projects.</p>
-  </div>
+    <div class="grid">
 
-  <div class="card">
-    <h3>Banking Operations & Administration</h3>
-    <p>Experience in banking operations, secretarial
-    support, and quality assurance.</p>
-  </div>
+        <div class="item">
+            <h3>AI Data Collection</h3>
+            <p>Egocentric video recording and household activity documentation.</p>
+        </div>
+
+        <div class="item">
+            <h3>Voice Over Artist</h3>
+            <p>Multilingual voice recording and professional script reading.</p>
+        </div>
+
+        <div class="item">
+            <h3>AI Data Annotation</h3>
+            <p>Video and audio annotation, review, and evaluation.</p>
+        </div>
+
+        <div class="item">
+            <h3>Banking & Administration</h3>
+            <p>Banking operations and administrative support.</p>
+        </div>
+
+    </div>
+
 </section>
 
 <section id="skills">
-  <h2 class="heading">Skills & Languages</h2>
-  <div class="skills">
-    <span>AI Training</span>
-    <span>Data Annotation</span>
-    <span>Voice Recording</span>
-    <span>Voice Acting</span>
-    <span>Egocentric Video</span>
-    <span>Audio Review</span>
-    <span>Video Review</span>
-    <span>Administration</span>
-    <span>Indonesian</span>
-    <span>Javanese</span>
-    <span>English</span>
-  </div>
+
+    <h2 class="heading">Skills & Languages</h2>
+
+    <div class="grid">
+
+        <div class="item">
+            <h3>Professional Skills</h3>
+            <ul>
+                <li>AI Training</li>
+                <li>Data Annotation</li>
+                <li>Egocentric Video Recording</li>
+                <li>Audio & Video Review</li>
+                <li>Voice Over Recording</li>
+                <li>Script Reading</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <h3>Languages</h3>
+            <ul>
+                <li>Indonesian</li>
+                <li>Javanese</li>
+                <li>English</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="certificates">
+
+    <h2 class="heading">Certificates</h2>
+
+    <div class="item">
+        <h3>Mercor</h3>
+        <p>Professional AI training certificate.</p>
+    </div>
+
 </section>
 
 <section id="contact">
-  <h2 class="heading">Let's Connect</h2>
-  <p>Open to remote opportunities and international projects.</p>
-  <p>Email: [blackroseee997@gmail.com]</p>
-  <p>LinkedIn: [www.linkedin.com/in/niken-veronica-8549ab434]</p>
+
+    <h2 class="heading">Let's Connect</h2>
+
+    <div class="content">
+        Open to remote opportunities and
+        collaborations in AI training,
+        data annotation, and multilingual
+        voice recording.
+    </div>
+
 </section>
 
 <footer>
-  <p>© 2026 Niken Veronica | BLACK ROSE PORTFOLIO</p>
-  <p>Elegance in Every Detail.</p>
+    © 2026 Niken Veronica | BLACK ROSE
 </footer>
 
 </body>
