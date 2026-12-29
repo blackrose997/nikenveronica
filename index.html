@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niken Veronica | AI Trainer</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+:root {
+    --gold: #C99A85;
+    --light-gold: #E0C0B0;
+    --rose: rgba(201,154,133,0.55);
+}
+
+body {
+    background: #090909;
+    color: #f5f0ed;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 8%;
+    background: #101010;
+    border-bottom: 1px solid #382b27;
+    position: relative;
+    z-index: 5;
+}
+nav a {
+    color: var(--light-gold);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+    transition: color .25s ease;
+}
+nav a:hover { color: #fff; }
+
+/* HOME */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 75px 8%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.58)),
+        url('Black Rose - Rosas Negras.jpg') center/cover no-repeat;
+}
+#particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+.hero-text, .profile {
+    position: relative;
+    z-index: 1;
+}
+.hero-text { max-width: 760px; }
+
+.hero h1 {
+    color: var(--light-gold);
+    font-size: clamp(42px, 5vw, 62px);
+    font-weight: bold;
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+.role-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--gold);
+    font-size: clamp(27px, 3.4vw, 40px);
+    font-weight: bold;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+.role-line .separator { color: var(--light-gold); font-weight: normal; }
+.role-line .country { color: var(--light-gold); }
+
+.professions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    color: var(--light-gold);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+.professions .divider { color: var(--gold); padding: 0 3px; }
+
+.hero p {
+    color: #e0d8d3;
+    font-size: 15px;
+    margin-top: 18px;
+    max-width: 650px;
+}
+
+/* Original portrait file is preserved: no face edits or replacement.
+   Only the decorative frame, mask and blur are removed. */
+.profile {
+    width: 300px;
+    max-width: 32%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.btn {
+    display: inline-block;
+    color: var(--light-gold);
+    border: 1px solid var(--gold);
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+.btn:hover { background: var(--gold); color: #090909; }
+
+/* SECTIONS */
+section { padding: 70px 10%; }
+.heading {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: normal;
+    border-bottom: 1px solid #44332e;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+.content { color: #ccc; max-width: 850px; }
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.item {
+    background: #151515;
+    border: 1px solid #382b27;
+    padding: 25px;
+}
+.item h3 { color: var(--gold); margin-bottom: 12px; }
+.item p, .item li { color: #ccc; font-size: 14px; }
+.item ul { padding-left: 20px; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--light-gold);
+    border-top: 1px solid #382b27;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 0;
+        padding: 16px 5%;
+    }
+    nav a { margin: 4px 8px; font-size: 11px; }
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 48px 7%;
+        gap: 28px;
+        min-height: auto;
+    }
+    .hero h1 { font-size: 39px; }
+    .role-line { justify-content: center; font-size: 27px; }
+    .professions { justify-content: center; font-size: 12px; gap: 4px; }
+    .hero p { font-size: 14px; }
+    .profile { width: 220px; max-width: 75%; max-height: 300px; }
+    .buttons { justify-content: center; }
+    section { padding: 50px 7%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <div class="hero-text">
+        <h1>Niken Veronica</h1>
+
+        <div class="role-line">
+            <span>AI TRAINER</span>
+            <span class="separator">—</span>
+            <span class="country">INDONESIA</span>
+        </div>
+
+        <div class="professions">
+            <span>Voice Over Artist</span>
+            <span class="divider">|</span>
+            <span>Data Annotator</span>
+            <span class="divider">|</span>
+            <span>Egocentric Video Data Contributor</span>
+        </div>
+
+        <p>
+            Multilingual voice talent in Indonesian,
+            Javanese, and English. Passionate about AI
+            technology, voice recording, and digital projects.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn">CONTACT ME</a>
+            <a href="#experience" class="btn">EXPLORE MY WORK</a>
+        </div>
+    </div>
+
+    <img
+        src="Chic Urban Portrait in Sunglasses.png"
+        alt="Niken Veronica"
+        class="profile"
+    >
+</header>
+
+<section id="about">
+    <h2 class="heading">About Me</h2>
+    <div class="content">
+        I am a multilingual Voice Over Artist
+        and AI Data Contributor with experience
+        in voice recording, script reading,
+        and egocentric video data collection.
+        <br><br>
+        I speak Indonesian, Javanese, and English.
+        <br><br>
+        I also have an academic background in
+        Agribusiness and professional experience
+        in banking operations and administration.
+    </div>
+</section>
+
+<section id="experience">
+    <h2 class="heading">Professional Experience</h2>
+    <div class="grid">
+        <div class="item">
+            <h3>AI Data Collection</h3>
+            <p>Egocentric video recording and household activity documentation.</p>
+        </div>
+        <div class="item">
+            <h3>Voice Over Artist</h3>
+            <p>Multilingual voice recording and professional script reading.</p>
+        </div>
+        <div class="item">
+            <h3>AI Data Annotation</h3>
+            <p>Video and audio annotation, review, and evaluation.</p>
+        </div>
+        <div class="item">
+            <h3>Banking & Administration</h3>
+            <p>Banking operations and administrative support.</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="heading">Skills & Languages</h2>
+    <div class="grid">
+        <div class="item">
+            <h3>Professional Skills</h3>
+            <ul>
+                <li>AI Training</li>
+                <li>Data Annotation</li>
+                <li>Egocentric Video Recording</li>
+                <li>Audio & Video Review</li>
+                <li>Voice Over Recording</li>
+                <li>Script Reading</li>
+            </ul>
+        </div>
+        <div class="item">
+            <h3>Languages</h3>
+            <ul>
+                <li>Indonesian</li>
+                <li>Javanese</li>
+                <li>English</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="certificates">
+    <h2 class="heading">Certificates</h2>
+    <div class="item">
+        <h3>Mercor</h3>
+        <p>Professional AI training certificate.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="heading">Let's Connect</h2>
+    <div class="content">
+        Open to remote opportunities and
+        collaborations in AI training,
+        data annotation, and multilingual
+        voice recording.
+    </div>
+</section>
+
+<footer>
+    © 2026 Niken Veronica
+</footer>
+
+<script>
+/* Subtle rose-gold particle network over the existing black-rose image. */
+(() => {
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    const hero = canvas.parentElement;
+    let points = [];
+    let width = 0;
+    let height = 0;
+    let animationFrame;
+
+    function resize() {
+        const rect = hero.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(24, Math.min(58, Math.floor(width / 22)));
+        points = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            r: Math.random() * 1.5 + 0.7
+        }));
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            for (let j = i + 1; j < points.length; j++) {
+                const q = points[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const distance = Math.hypot(dx, dy);
+
+                if (distance < 125) {
+                    ctx.strokeStyle = `rgba(201,154,133,${(1 - distance / 125) * 0.20})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.stroke();
+                }
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(224,192,176,0.62)';
+            ctx.shadowColor = 'rgba(201,154,133,0.45)';
+            ctx.shadowBlur = 7;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        animationFrame = requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(animationFrame);
+        else draw();
+    });
+})();
+</script>
+</body>
+</html>
