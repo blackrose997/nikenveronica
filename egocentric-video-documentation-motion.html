@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egocentric Video Collection | Niken Veronica</title>
+<style>
+:root{
+ --bg:#08090b;--panel:#111316;--panel2:#17191d;--gold:#d8a789;--gold2:#9c6d55;
+ --cream:#f4eee9;--muted:#a9a19b;--line:rgba(216,167,137,.25);
+ --cyan:#9ed9e5;--green:#8bd0a6;--red:#e68b82;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 4%,#302019 0,transparent 30%),radial-gradient(ellipse at 12% 80%,#172027 0,transparent 32%),var(--bg);color:var(--cream);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+main{width:min(1160px,calc(100% - 36px));margin:auto;padding:34px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:0 0 18px}
+.eyebrow{font-size:10px;letter-spacing:.24em;font-weight:750;color:var(--gold)}
+.header-right{font-size:10px;letter-spacing:.16em;color:#a9a09a}
+h1{font:clamp(34px,5vw,57px)/1.04 Georgia,serif;color:var(--gold);margin:27px 0 12px;letter-spacing:-.025em}
+.lede{max-width:760px;color:#c1b8b1;margin:0 0 25px;font-size:15px}
+.shell{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#17191c,#0d0f11 70%);box-shadow:0 30px 90px #0009}
+.toolbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff12;background:#0b0d0f}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:#555}.dots i:first-child{background:#d4776c}.dots i:nth-child(2){background:#d5ad73}.dots i:nth-child(3){background:#77ae86}
+.toolbar-label{font-size:10px;letter-spacing:.16em;color:#aaa}
+.demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);min-height:510px}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(180deg,#20262b 0%,#172027 47%,#171719 48%,#24201d 100%)}
+.story-video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:min(44%,380px);height:auto;max-height:52%;aspect-ratio:9/8;object-fit:contain;object-position:center;z-index:2;background:#090b0d;border:1px solid rgba(216,167,137,.28);border-radius:10px;box-shadow:0 12px 32px #0008}.visual .window,.visual .cabinet,.visual .counter,.visual .floor,.visual .kitchen-sink,.visual .faucet,.visual .sink-water,.visual .scene,.visual .hud{display:none!important}.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a0c66,transparent 40%,#080a0c55),radial-gradient(ellipse at 50% 85%,#b17b5b22,transparent 55%);pointer-events:none;z-index:1}
+.window{position:absolute;top:60px;left:8%;width:190px;height:145px;border:8px solid #30383c;background:linear-gradient(145deg,#526c76,#26343c 65%,#d1a88c);box-shadow:0 0 0 1px #83909855,inset 0 0 30px #0008}
+.window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#30383c}.window:before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;background:#30383c}
+.cabinet{position:absolute;right:0;top:0;width:27%;height:50%;background:linear-gradient(90deg,#342a25,#17191c);border-left:5px solid #514038}
+.counter{position:absolute;left:0;right:0;bottom:104px;height:22px;background:linear-gradient(#816451,#49372e);box-shadow:0 18px 0 #282321}
+.floor{position:absolute;left:0;right:0;bottom:0;height:105px;background:repeating-linear-gradient(90deg,#252321 0 90px,#302a26 91px 93px);border-top:3px solid #6b5041}
+.kitchen-sink{position:absolute;right:6%;bottom:120px;width:210px;height:85px;border:7px solid #829196;border-top-width:10px;border-radius:8px 8px 26px 26px;background:linear-gradient(140deg,#293b42,#111b20);box-shadow:inset 0 10px 20px #0008;opacity:.0;transition:opacity .5s}
+.faucet{position:absolute;right:95px;bottom:194px;width:18px;height:54px;border:7px solid #a7b4b5;border-bottom:0;border-radius:16px 16px 0 0;opacity:0}
+.faucet:after{content:"";position:absolute;top:-6px;left:-8px;width:48px;height:12px;border-radius:12px;background:#a7b4b5}
+.sink-water{position:absolute;right:105px;bottom:156px;width:5px;height:0;background:#7dc9de;box-shadow:0 0 8px #7dc9de}
+.robot-wrap{position:absolute;z-index:3;left:50%;bottom:78px;width:300px;height:390px;transform:translateX(-50%);transition:all .6s ease}
+.robot{position:absolute;inset:0;filter:drop-shadow(0 18px 16px #0008)}
+.robot .head{position:absolute;left:94px;top:23px;width:112px;height:116px;border-radius:46% 46% 43% 43%;background:linear-gradient(125deg,#fff 0%,#dce2e3 28%,#8e9ba1 66%,#e7e9e6 100%);border:2px solid #9aa7aa;box-shadow:inset -13px -9px 20px #65757b66,inset 8px 5px 14px #fff}
+.robot .face{position:absolute;left:12px;top:42px;width:88px;height:39px;border-radius:20px;background:linear-gradient(100deg,#0c151b,#24343b);border:2px solid #5a6a70;box-shadow:inset 0 0 14px #7ac3d044}
+.robot .eye{position:absolute;left:23px;top:13px;width:10px;height:8px;border-radius:50%;background:#9ce7f1;box-shadow:33px 0 #9ce7f1,0 0 9px #9ce7f1,33px 0 9px #9ce7f1}
+.robot .ear{position:absolute;top:57px;width:16px;height:31px;border-radius:7px;background:linear-gradient(90deg,#78868a,#e8eceb);border:2px solid #829095}
+.robot .ear.l{left:-9px}.robot .ear.r{right:-9px}
+.robot .neck{position:absolute;left:135px;top:129px;width:34px;height:28px;background:linear-gradient(90deg,#77858a,#e9eeec,#879398);border-radius:8px}
+.robot .torso{position:absolute;left:72px;top:151px;width:156px;height:155px;border-radius:48px 48px 28px 28px;background:linear-gradient(110deg,#f5f5f0,#b9c3c5 40%,#7e8c91 75%,#e7eae6);border:3px solid #89969a;box-shadow:inset 9px 0 14px #fff9,inset -12px -5px 18px #5a666a66}
+.robot .torso:after{content:"";position:absolute;left:64px;top:20px;width:27px;height:27px;border-radius:50%;background:#17242a;border:5px solid #9aa6a8;box-shadow:0 0 13px #8bd9e5}
+.robot .chestline{position:absolute;left:20px;right:20px;top:70px;height:2px;background:#87939888}
+.robot .hip{position:absolute;left:88px;top:294px;width:124px;height:47px;border-radius:18px;background:linear-gradient(90deg,#7c898d,#e5e8e3,#849196);border:2px solid #7d898e}
+.robot .arm{position:absolute;top:166px;width:45px;height:143px;border-radius:24px;background:linear-gradient(90deg,#77858a,#eef0eb 45%,#9aa5a8);border:2px solid #849195;transform-origin:top center;box-shadow:inset 4px 0 7px #fff8}
+.robot .arm:after{content:"";position:absolute;left:7px;right:7px;top:49px;height:3px;background:#7f8b90aa}
+.robot .arm.left{left:53px;transform:rotate(12deg)}.robot .arm.right{right:48px;transform:rotate(-12deg)}
+.robot .hand{position:absolute;bottom:-24px;left:2px;width:42px;height:35px;border-radius:15px 15px 18px 18px;background:linear-gradient(135deg,#f0f2ed,#89979b);border:2px solid #859196}
+.robot .finger{position:absolute;top:-13px;width:8px;height:23px;border-radius:6px;background:linear-gradient(90deg,#9ba7a8,#eef0eb);border:1px solid #7f8b90}
+.robot .finger:nth-child(1){left:5px}.robot .finger:nth-child(2){left:15px;height:27px;top:-17px}.robot .finger:nth-child(3){left:25px;height:24px;top:-14px}
+.robot .thumb{position:absolute;left:-9px;top:3px;width:12px;height:22px;border-radius:8px;background:#b9c2c0;transform:rotate(-35deg)}
+.robot .leg{position:absolute;top:328px;width:52px;height:66px;border-radius:15px 15px 12px 12px;background:linear-gradient(90deg,#7d898e,#e7eae5,#8d999d);border:2px solid #7c898d}
+.robot .leg.l{left:91px}.robot .leg.r{right:91px}
+.robot .boot{position:absolute;bottom:-8px;left:-5px;width:65px;height:25px;border-radius:15px 20px 8px 8px;background:linear-gradient(#aab5b5,#48565b);border:2px solid #778489}
+.mount{position:absolute;z-index:5;left:87px;top:15px;width:126px;height:44px;border:7px solid #1a252a;border-bottom:0;border-radius:25px 25px 0 0;opacity:0;transform:translateY(-25px);transition:.5s}
+.mount:after{content:"";position:absolute;left:49px;top:-13px;width:28px;height:18px;border-radius:6px;background:#202b30;border:3px solid #8b999d}
+.headcam{position:absolute;z-index:6;left:132px;top:-8px;width:37px;height:27px;border-radius:8px;background:linear-gradient(145deg,#29373d,#0a1115);border:3px solid #829195;opacity:0;transform:translateY(-8px);transition:.5s}
+.headcam:after{content:"";position:absolute;left:9px;top:5px;width:12px;height:12px;border-radius:50%;background:#86d9e8;border:2px solid #26383f;box-shadow:0 0 10px #86d9e8}
+.robot-wrap.working{left:43%;transform:translateX(-50%) scale(.92)}
+.robot-wrap.working .arm.left{animation:reachL 2.4s ease-in-out infinite}
+.robot-wrap.working .arm.right{animation:reachR 2.4s ease-in-out infinite}
+@keyframes reachL{0%,100%{transform:rotate(34deg)}50%{transform:rotate(58deg) translateY(12px)}}
+@keyframes reachR{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(-57deg) translateY(10px)}}
+.scene.setup .mount,.scene.mounting .mount,.scene.recording .mount,.scene.upload .mount,.scene.review .mount{opacity:1;transform:none}
+.scene.setup .headcam,.scene.mounting .headcam,.scene.recording .headcam,.scene.upload .headcam,.scene.review .headcam{opacity:1;transform:none}
+.scene.recording .kitchen-sink,.scene.upload .kitchen-sink,.scene.review .kitchen-sink{opacity:1}
+.scene.recording .faucet,.scene.upload .faucet,.scene.review .faucet{opacity:1}
+.scene.recording .sink-water,.scene.upload .sink-water,.scene.review .sink-water{height:34px;animation:waterpulse 1.2s ease-in-out infinite alternate}
+.scene.recording .robot-wrap,.scene.upload .robot-wrap,.scene.review .robot-wrap{left:43%;transform:translateX(-50%) scale(.92)}
+.scene.recording .robot-wrap .arm.left,.scene.upload .robot-wrap .arm.left,.scene.review .robot-wrap .arm.left{animation:reachL 2.4s ease-in-out infinite}
+.scene.recording .robot-wrap .arm.right,.scene.upload .robot-wrap .arm.right,.scene.review .robot-wrap .arm.right{animation:reachR 2.4s ease-in-out infinite}
+@keyframes waterpulse{to{opacity:.35;transform:scaleY(.75)}}
+.hud{position:absolute;z-index:8;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;pointer-events:none}
+.hud span{font-size:9px;letter-spacing:.16em;padding:7px 10px;border:1px solid #ffffff26;border-radius:5px;background:#070b0dcc;color:#d8e2e2}
+.rec-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e36c61;margin-right:7px;box-shadow:0 0 9px #e36c61}
+.pov{position:absolute;z-index:9;right:22px;top:74px;width:200px;border:1px solid #d8a78988;border-radius:10px;background:#090d10ed;padding:9px;opacity:0;transform:translateY(10px);transition:.5s;box-shadow:0 12px 35px #0009}
+.scene.recording .pov,.scene.upload .pov,.scene.review .pov{opacity:1;transform:none}
+.pov-head{font-size:9px;color:var(--gold);letter-spacing:.15em;margin-bottom:7px}
+.pov-view{height:112px;position:relative;overflow:hidden;border-radius:6px;background:linear-gradient(#35464a 0 54%,#8b6b54 55% 62%,#28363a 63%)}
+.pov-view:before{content:"";position:absolute;left:13px;right:13px;bottom:12px;height:36px;border-radius:5px;background:linear-gradient(#819294,#36494d);border:3px solid #a7b2ae}
+.pov-hand{position:absolute;bottom:0;width:31px;height:55px;border-radius:16px 16px 8px 8px;background:linear-gradient(90deg,#a9b3b2,#f0eee5,#89979a);box-shadow:0 0 0 2px #59666a}
+.pov-hand:before{content:"";position:absolute;top:-24px;left:4px;width:8px;height:30px;border-radius:8px;background:#e4e7e0;box-shadow:10px -4px #dce1dc,20px 1px #b8c2c0}
+.pov-hand.l{left:40px;transform:rotate(13deg);animation:povL 1.7s ease-in-out infinite alternate}
+.pov-hand.r{right:40px;transform:rotate(-13deg);animation:povR 1.7s ease-in-out infinite alternate}
+@keyframes povL{to{transform:translate(12px,-5px) rotate(24deg)}}@keyframes povR{to{transform:translate(-12px,-3px) rotate(-24deg)}}
+.caption{position:absolute;z-index:8;left:23px;bottom:22px;max-width:55%}
+.caption .kicker{font-size:9px;letter-spacing:.18em;color:#c8b6a9}
+.caption h2{font:clamp(22px,3vw,34px)/1.08 Georgia,serif;color:var(--gold);margin:7px 0}
+.caption p{font-size:12px;color:#d1c8c2;margin:0;max-width:410px}
+.side{padding:26px 23px;background:linear-gradient(160deg,#151719,#0e1012);border-left:1px solid #ffffff12;display:flex;flex-direction:column}
+.side-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.side-top strong{font-size:10px;letter-spacing:.16em;color:var(--gold)}
+.pill{font-size:9px;color:#b8c4c3;border:1px solid #ffffff25;border-radius:30px;padding:5px 9px}
+.current-title{font:27px/1.1 Georgia,serif;color:#f2e7df;margin:0 0 9px}
+.current-desc{font-size:12px;color:#aaa39d;min-height:60px;margin:0 0 18px}
+.steps{display:grid;gap:7px}
+.step{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;padding:10px;border:1px solid #ffffff12;border-radius:9px;background:#0d0f11;opacity:.55;transition:.3s}
+.step.active{opacity:1;border-color:#b9876d;background:linear-gradient(100deg,#2a1c17,#151515);box-shadow:0 0 18px #d8a78912}
+.step.done{opacity:.82}
+.num{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#282b2e;color:#c5b4a9;font-size:10px}
+.step.active .num{background:var(--gold);color:#15100d;font-weight:800}
+.step b{display:block;font-size:10px;letter-spacing:.05em;color:#eee2d9}.step small{display:block;font-size:9px;color:#968c85}
+.step em{font-style:normal;font-size:8px;letter-spacing:.1em;color:#a89c94}
+.status{margin-top:auto;padding-top:19px}
+.status-label{font-size:9px;letter-spacing:.16em;color:#92877f;margin-bottom:8px}
+.status-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #ffffff19;border-radius:9px;background:#0b0e10}
+.status-box strong{font-size:12px;letter-spacing:.1em;color:#bfc7c3}
+.status-box span{font-size:10px;color:#9d9690}
+.status.approved .status-box{border-color:#6db88c66;background:#102017}.status.approved .status-box strong{color:var(--green)}
+.status.rejected .status-box{border-color:#d4776c66;background:#241311}.status.rejected .status-box strong{color:var(--red)}
+.decision-actions{display:none;gap:8px;margin-top:9px}.status.reviewing .decision-actions{display:flex}.decision-actions button{flex:1}.decision-actions .reject{border-color:#d4776c77;color:#efaaa1}.status.rejected .status-box{border-color:#d4776c66;background:#241311}.status.rejected .status-box strong{color:var(--red)}\n.controls{display:flex;gap:8px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#171311;color:#e9d8cc;padding:9px 12px;font-size:10px;letter-spacing:.08em}
+button:hover{background:#302019;border-color:var(--gold)}
+button.primary{background:var(--gold);color:#16100d;border-color:var(--gold);font-weight:800}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.progress{height:3px;background:#ffffff12}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#95664e,#e2b394);transition:width .5s}
+.below{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.info{padding:17px;border:1px solid var(--line);border-radius:12px;background:#101214}
+.info b{display:block;color:var(--gold);font:19px Georgia,serif;margin-bottom:5px}.info p{margin:0;color:#aaa19a;font-size:11px}
+.note{margin-top:22px;color:#817a74;font-size:10px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:800px){.demo{grid-template-columns:1fr}.visual{min-height:470px}.side{border-left:0;border-top:1px solid #ffffff12}.below{grid-template-columns:1fr}.pov{width:165px;right:12px}.caption{max-width:58%}}
+@media(max-width:480px){main{width:calc(100% - 22px);padding-top:22px}.visual{min-height:440px}.robot-wrap{transform:translateX(-50%) scale(.82);transform-origin:bottom center}.robot-wrap.working,.scene.recording .robot-wrap,.scene.upload .robot-wrap,.scene.review .robot-wrap{transform:translateX(-50%) scale(.76)}.pov{top:66px;width:145px}.pov-view{height:85px}.caption{left:13px;bottom:15px;max-width:62%}.caption p{font-size:10px}.window{left:4%;width:130px;height:105px}.kitchen-sink{width:150px}.side{padding:20px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">NIKEN VERONICA · PROJECT SHOWCASE</span><span class="header-right">AI DATA COLLECTION / FIELD WORKFLOW</span></header>
+<h1>Egocentric Video Collection</h1>
+<p class="lede">A step-by-step visual demonstration of a wearable-camera session, from preparing the equipment to recording everyday household activity, uploading the footage, and completing a quality review.</p>
+<section class="shell">
+ <div class="toolbar"><div class="dots"><i></i><i></i><i></i></div><span class="toolbar-label">WEARABLE CAMERA · DATA COLLECTION SIMULATION</span></div>
+ <div class="progress"><span id="progress"></span></div>
+ <div class="demo">
+  <div class="visual">
+   <video class="story-video" autoplay muted loop playsinline controls preload="metadata"><source src="egocentric-robot-documentary-motion.mp4" type="video/mp4">Your browser does not support HTML video.</video>
+   <div class="window"></div><div class="cabinet"></div><div class="counter"></div><div class="floor"></div>
+   <div class="kitchen-sink"></div><div class="faucet"></div><div class="sink-water"></div>
+   <div class="hud"><span id="hudLeft">EQUIPMENT CHECK</span><span id="hudRight">THIRD-PERSON VIEW</span></div>
+   <div class="scene" id="scene">
+    <div class="robot-wrap" id="robot">
+     <div class="robot">
+      <div class="mount"></div><div class="headcam"></div>
+      <div class="head"><div class="ear l"></div><div class="ear r"></div><div class="face"><i class="eye"></i></div></div>
+      <div class="neck"></div><div class="torso"><div class="chestline"></div></div><div class="hip"></div>
+      <div class="arm left"><div class="hand"><i class="finger"></i><i class="finger"></i><i class="finger"></i><i class="thumb"></i></div></div>
+      <div class="arm right"><div class="hand"><i class="finger"></i><i class="finger"></i><i class="finger"></i><i class="thumb"></i></div></div>
+      <div class="leg l"><div class="boot"></div></div><div class="leg r"><div class="boot"></div></div>
+     </div>
+    </div>
+    <div class="pov"><div class="pov-head">HEAD CAMERA · LIVE POV</div><div class="pov-view"><i class="pov-hand l"></i><i class="pov-hand r"></i></div></div>
+   </div>
+   <div class="caption"><div class="kicker" id="sceneKicker">STEP 01 / PREPARATION</div><h2 id="sceneTitle">Prepare the equipment</h2><p id="sceneText">The robot checks the head mount and camera before starting a recording session.</p></div>
+  </div>
+  <aside class="side">
+   <div class="side-top"><strong>RECORDING PIPELINE</strong><span class="pill" id="stagePill">01 OF 06</span></div>
+   <h2 class="current-title" id="sideTitle">Prepare</h2>
+   <p class="current-desc" id="sideDesc">Check the wearable mount, camera position, and recording device.</p>
+   <div class="steps" id="steps">
+    <div class="step active"><span class="num">01</span><span><b>PREPARE</b><small>Get ready to record</small></span><em>SETUP</em></div>
+    <div class="step"><span class="num">02</span><span><b>WEAR HEAD MOUNT</b><small>Secure the camera on head</small></span><em>MOUNT</em></div>
+    <div class="step"><span class="num">03</span><span><b>START RECORDING</b><small>Check framing and begin</small></span><em>REC</em></div>
+    <div class="step"><span class="num">04</span><span><b>HOUSEHOLD ACTIVITY</b><small>Capture natural hand movement</small></span><em>POV</em></div>
+    <div class="step"><span class="num">05</span><span><b>UPLOAD VIDEO</b><small>Submit the recorded footage</small></span><em>UPLOAD</em></div>
+    <div class="step"><span class="num">06</span><span><b>QUALITY REVIEW</b><small>Approve or reject the video</small></span><em>REVIEW</em></div>
+   </div>
+   <div class="status" id="status">
+    <div class="status-label">SUBMISSION STATUS</div>
+    <div class="status-box"><strong id="statusMain">NOT SUBMITTED</strong><span id="statusSub">Waiting for recording</span></div><div class="decision-actions"><button class="primary" id="approve">✓ APPROVE VIDEO</button><button class="reject" id="reject">✕ REJECT VIDEO</button></div>
+   </div>
+   <div class="controls"><button id="prev">← PREVIOUS</button><button class="primary" id="next">NEXT STEP →</button></div>
+  </aside>
+ </div>
+</section>
+<section class="below">
+ <article class="info"><b>01 · Prepare</b><p>Inspect the head mount and camera, then get ready for a stable recording session.</p></article>
+ <article class="info"><b>02 · Capture</b><p>Record natural household tasks from a head-mounted first-person camera perspective.</p></article>
+ <article class="info"><b>03 · Review</b><p>Upload the footage for a quality check. The review outcome can be approved or rejected.</p></article>
+</section>
+<p class="note"><strong style="color:#d8a789">Portfolio simulation.</strong> This animated workflow is an illustrative demonstration of an egocentric data-collection process. It is not real contributor footage, an actual upload, or a real client review decision.</p>
+</main>
+<script>
+const data=[
+ {key:"prepare",kicker:"STEP 01 / PREPARATION",title:"Prepare the equipment",side:"Prepare",desc:"Check the wearable mount, camera position, and recording device.",hud:"EQUIPMENT CHECK",right:"THIRD-PERSON VIEW",status:"NOT SUBMITTED",sub:"Waiting for recording"},
+ {key:"mounting",kicker:"STEP 02 / HEAD-MOUNT SETUP",title:"Wear the head mount",side:"Wear head mount",desc:"The robot carefully secures the head strap and positions the camera above its field of view.",hud:"MOUNTING CAMERA",right:"HEAD-MOUNT SETUP",status:"EQUIPMENT READY",sub:"Camera secured on head"},
+ {key:"starting",kicker:"STEP 03 / RECORDING CHECK",title:"Start recording",side:"Start recording",desc:"The camera is aligned, the frame is checked, and recording begins.",hud:"CAMERA READY",right:"REC · 00:00:01",status:"RECORDING",sub:"Live capture started"},
+ {key:"recording",kicker:"STEP 04 / HOUSEHOLD ACTIVITY",title:"Record natural activity",side:"Household activity",desc:"The robot performs a normal kitchen task. Both hands stay in view as it handles objects and washes dishes.",hud:"LIVE CAPTURE",right:"REC · POV ACTIVE",status:"RECORDING",sub:"Hands and task visible"},
+ {key:"upload",kicker:"STEP 05 / FILE SUBMISSION",title:"Upload the video",side:"Upload video",desc:"The recording is prepared and transferred for review. A submission progress indicator confirms the upload stage.",hud:"UPLOADING FOOTAGE",right:"TRANSFER · 100%",status:"UPLOAD COMPLETE",sub:"Video submitted for review"},
+ {key:"review",kicker:"STEP 06 / QUALITY CONTROL",title:"Approve or reject",side:"Quality review",desc:"A reviewer checks framing, visibility, continuity, and task relevance before deciding whether the video meets requirements.",hud:"QUALITY REVIEW",right:"REVIEW DECISION",status:"APPROVED",sub:"Illustrative review outcome"}
+];
+let current=0;
+const scene=document.getElementById("scene"),steps=[...document.querySelectorAll(".step")];
+function render(){
+ const d=data[current];
+ scene.className="scene "+d.key;
+ document.getElementById("sceneKicker").textContent=d.kicker;
+ document.getElementById("sceneTitle").textContent=d.title;
+ document.getElementById("sceneText").textContent=d.desc;
+ document.getElementById("sideTitle").textContent=d.side;
+ document.getElementById("sideDesc").textContent=d.desc;
+ document.getElementById("hudLeft").textContent=d.hud;
+ document.getElementById("hudRight").textContent=d.right;
+ document.getElementById("stagePill").textContent=String(current+1).padStart(2,"0")+" OF 06";
+ document.getElementById("progress").style.width=((current+1)/6*100)+"%";
+ steps.forEach((s,i)=>{s.classList.toggle("active",i===current);s.classList.toggle("done",i<current);s.querySelector(".num").textContent=i<current?"✓":String(i+1).padStart(2,"0")});
+ const status=document.getElementById("status");status.className="status"+(current===5?" approved":"");
+ document.getElementById("statusMain").textContent=d.status;
+ document.getElementById("statusSub").textContent=d.sub;
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").textContent=current===5?"RESTART ↻":"NEXT STEP →";
+}
+document.getElementById("prev").addEventListener("click",()=>{current=Math.max(0,current-1);render()});
+document.getElementById("next").addEventListener("click",()=>{current=current===5?0:Math.min(5,current+1);render()});\ndocument.getElementById("approve").addEventListener("click",()=>{decision="APPROVED";render()});\ndocument.getElementById("reject").addEventListener("click",()=>{decision="REJECTED";render()});
+steps.forEach((s,i)=>s.addEventListener("click",()=>{current=i;render()}));
+render();
+</script>
+</body></html>
